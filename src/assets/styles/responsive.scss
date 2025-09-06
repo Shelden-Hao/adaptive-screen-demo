@@ -1,0 +1,67 @@
+/**
+ * 响应式样式工具函数和变量
+ */
+
+@use 'sass:math';
+
+// 设计稿尺寸配置
+$design-width: 1920;
+$design-height: 1080;
+
+// px转vw函数
+@function vw($px) {
+  @return math.div($px, $design-width) * 100vw;
+}
+
+// px转vh函数
+@function vh($px) {
+  @return math.div($px, $design-height) * 100vh;
+}
+
+// 响应式字体大小函数
+@function responsive-font($px, $min: 12px, $max: 48px) {
+  $vw-value: math.div($px, $design-width) * 100vw; 
+  // clamp() 用来设置随窗口大小改变的字体大小，会把值限定在最小值和最大值之间（中间参数为默认值）
+  @return clamp(#{$min}, #{$vw-value}, #{$max});
+}
+
+// 响应式间距函数
+@function responsive-space($px) {
+  @return clamp(#{$px * 0.5}px, #{vw($px)}, #{$px * 1.5}px);
+}
+
+// 响应式断点变量
+$breakpoint-mobile: 768px;
+$breakpoint-tablet: 1024px;
+$breakpoint-desktop: 1366px;
+$breakpoint-large: 1920px;
+$breakpoint-ultra: 2560px;
+
+// 主题颜色变量
+$primary-color: #00d4ff;
+$secondary-color: #0066cc;
+$success-color: #4caf50;
+$error-color: #f44336;
+$text-color: #fff;
+$text-secondary: #ccc;
+$background-primary: rgba(0, 0, 0, 0.4);
+$background-secondary: rgba(0, 0, 0, 0.6);
+$border-color: rgba(0, 212, 255, 0.3);
+
+// 通用混入
+@mixin glass-effect {
+  background: $background-primary;
+  border: vw(1) solid $border-color;
+  border-radius: vw(19);
+  backdrop-filter: blur(vw(10));
+}
+
+@mixin gradient-text {
+  background: linear-gradient(45deg, $primary-color, $secondary-color);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@mixin glow-effect($color: $primary-color) {
+  text-shadow: 0 0 vw(10) rgba(0, 212, 255, 0.5);
+}
