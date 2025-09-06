@@ -1,44 +1,45 @@
-# vue-demo-sync
+# 自适应智慧大屏案例
 
-This template should help get you started developing with Vue 3 in Vite.
+## 项目介绍
 
-## Recommended IDE Setup
+该项目是一个自适应智慧大屏的案例。主要使用 vw/vh 方案解决大屏适配问题，避免 scale 方案导致的一系列问题：
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+1. 根据 ui 稿等比缩放，当大屏跟 ui 稿的比例不一样时，会出现周边留白情况；
+2. 当缩放比例过大时候，字体会有一点点模糊；
+3. 当缩放比例过大时候，事件热区会偏移。
 
-## Type Support for `.vue` Imports in TS
+## 项目亮点
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+1. 使用 Sass 统一封装 vw/vh 宽高、字体、间距大小转换函数
+2. 按需导入 ECharts 各模块包
+3. 依赖预构建
+4. 打包优化，手动拆包
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## 项目启动
 
 ```sh
 pnpm install
 ```
 
-### Compile and Hot-Reload for Development
+### 开发环境启动
 
 ```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
+### 生产环境打包
 
 ```sh
 pnpm build
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+### 执行单元测试 [Vitest](https://vitest.dev/)
 
 ```sh
 pnpm test:unit
 ```
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
+### 执行端到端测试 [Playwright](https://playwright.dev)
 
 ```sh
 # Install browsers for the first run
@@ -57,7 +58,7 @@ pnpm test:e2e tests/example.spec.ts
 pnpm test:e2e --debug
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### 执行代码检查 [ESLint](https://eslint.org/)
 
 ```sh
 pnpm lint
